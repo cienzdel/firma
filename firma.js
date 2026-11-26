@@ -11,7 +11,10 @@
 const BASE_URL = "https://cienzdel.github.io/firma/";
 // Las firmas ya pegadas apuntan a logos/png/<nombre>_<versión>.png.
 // Si cambia un logo, se genera con _v2 y se cambia aquí; los _v1 no se borran.
-const VERSION_LOGOS = "v1";
+const VERSION_LOGOS = "v2";
+// Desde la v2 los PNG alojados llevan el logo sobre una placa blanca redondeada con este
+// margen (en fracción del alto del logo). Igual que MARGEN en herramientas/rasterizar.py.
+const MARGEN_PLACA = 0.14;
 const CLAVE_GUARDADO = "firma-cienzdel-v1";
 const AZUL = "#223d71";
 const GRIS = "#5b6274";
@@ -156,12 +159,15 @@ function maqueta(st) {
   };
   const pad = { x: ri(12 * k), arriba: ri((st.linea ? 16 : 6) * k), abajo: ri(12 * k) };
 
+  // Cada logo ocupa una caja w × h que incluye el margen p de la placa (0 en los logos propios).
   const logo = (clave, alto) => {
     const im = imagenes[clave];
     if (!im) return null;
-    return { clave, w: r1(alto * im.ratio), h: r1(alto) };
+    const p = im.propia ? 0 : alto * MARGEN_PLACA;
+    return { clave, w: r1(alto * im.ratio + 2 * p), h: r1(alto + 2 * p), p: r1(p) };
   };
-  const ajustarAncho = (l, max) => (l && l.w > max ? { ...l, w: r1(max), h: r1(max / imagenes[l.clave].ratio) } : l);
+  const escalar = (l, e) => ({ ...l, w: r1(l.w * e), h: r1(l.h * e), p: r1(l.p * e) });
+  const ajustarAncho = (l, max) => (l && l.w > max ? escalar(l, max / l.w) : l);
 
   const principal = st.principal === "propio" ? (imagenes.propioPrincipal ? "propioPrincipal" : null) : st.principal;
   const secundario = st.secundario === "propio" ? (imagenes.propioSecundario ? "propioSecundario" : null)
@@ -174,13 +180,13 @@ function maqueta(st) {
     if (st.unita) fila.push(logo("unita", alto));
     if (st.hr) {
       const completo = logo("hr", alto * 1.15);
-      fila.push(completo.w >= HR_MIN_PX ? completo : logo("hr_simbolo", alto));
+      fila.push(completo.w - 2 * completo.p >= HR_MIN_PX ? completo : logo("hr_simbolo", alto));
     }
     fila = fila.filter(Boolean);
     const total = fila.reduce((s, l) => s + l.w, 0) + hueco * Math.max(0, fila.length - 1);
     if (total > max) {
       const e = (max - hueco * (fila.length - 1)) / (total - hueco * (fila.length - 1));
-      fila = fila.map((l) => ({ ...l, w: r1(l.w * e), h: r1(l.h * e) }));
+      fila = fila.map((l) => escalar(l, e));
     }
     return fila;
   };
@@ -208,8 +214,8 @@ function maqueta(st) {
     const total = todos.reduce((s, l) => s + l.w, 0) + huecoFila * Math.max(0, todos.length - 1);
     if (total > interior) {
       const e = (interior - huecoFila * (todos.length - 1)) / (total - huecoFila * (todos.length - 1));
-      m.fila = m.fila.map((l) => ({ ...l, w: r1(l.w * e), h: r1(l.h * e) }));
-      m.acompanantes = m.acompanantes.map((l) => ({ ...l, w: r1(l.w * e), h: r1(l.h * e) }));
+      m.fila = m.fila.map((l) => escalar(l, e));
+      m.acompanantes = m.acompanantes.map((l) => escalar(l, e));
     }
     m.huecoFila = huecoFila;
     m.unizarEs = st.unizarEs ? logo("unizar_es", 16 * k) : null;
@@ -313,7 +319,8 @@ function componerTexto(ctx, m, ancho) {
 
 function dibujarLogo(ctx, l, x, y) {
   if (!l) return;
-  ctx.drawImage(imagenes[l.clave].img, x, y, l.w, l.h);
+  // En el PNG la placa es blanco sobre blanco: solo se dibuja el logo, dentro del margen.
+  ctx.drawImage(imagenes[l.clave].img, x + l.p, y + l.p, l.w - 2 * l.p, l.h - 2 * l.p);
 }
 
 function dibujarPNG(canvas, m, densidad) {

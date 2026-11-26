@@ -17,8 +17,11 @@ y Comunicación y añade lo siguiente:
   `<canvas>` del PNG y para la tabla HTML.
 - `logos/svg/` guarda los originales vectoriales, recortados al contenido y con `width` y `height` (Firefox los necesita
   para dibujarlos en un canvas).
-- `logos/png/*_v1.png` son los PNG alojados a los que apuntan las firmas HTML. Tienen fondo blanco y se generan con
-  `python herramientas/rasterizar.py`, que necesita Inkscape y Pillow.
+- `logos/png/*_v2.png` son los PNG alojados a los que apuntan las firmas HTML nuevas. Cada logo va sobre una placa
+  blanca con margen y esquinas redondeadas, y fuera de las esquinas el fondo es transparente. Así, cuando el modo oscuro
+  de Gmail oscurece la firma, el blanco se ve como algo buscado. El margen es el 14 % del alto del logo (`MARGEN` en
+  `rasterizar.py` y `MARGEN_PLACA` en `firma.js`). Los `*_v1.png` no llevan placa y siguen ahí para las firmas
+  antiguas. Se generan con `python herramientas/rasterizar.py --version v2`, que necesita Inkscape y Pillow.
 - `herramientas/unita_build.py` y `herramientas/hr_build.py` (con `pdfvec.py`) sacan los trazados de UNITA y HR de sus
   manuales en PDF. Después se pasan por Inkscape con `--export-area-drawing --export-plain-svg`, igual que el resto
   de SVG.
@@ -27,12 +30,12 @@ y Comunicación y añade lo siguiente:
 
 ## Los PNG alojados no se tocan
 
-Cada firma pegada en Gmail o en Thunderbird apunta para siempre a `logos/png/<nombre>_v1.png`. Si cambia un logo:
+Cada firma pegada en Gmail o en Thunderbird apunta para siempre a `logos/png/<nombre>_vN.png`. Si cambia un logo:
 
 1. Se actualiza el SVG en `logos/svg/`.
-2. Se ejecuta `python herramientas/rasterizar.py --version v2`.
-3. Se cambia `VERSION_LOGOS` en `firma.js` a `"v2"`.
-4. Los `_v1` se quedan donde están para que no se rompan las firmas antiguas.
+2. Se ejecuta `python herramientas/rasterizar.py --version v3` (la siguiente que toque).
+3. Se cambia `VERSION_LOGOS` en `firma.js` a esa versión.
+4. Las versiones anteriores se quedan donde están para que no se rompan las firmas antiguas.
 
 ## De dónde salen los logos
 
