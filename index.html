@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genera tu firma de correo · Consejo de Estudiantes de Ciencias</title>
+<meta name="description" content="Crea la firma de tu correo de la Universidad de Zaragoza con los logos institucionales y los del Consejo de Estudiantes de la Facultad de Ciencias. Elige logos, composición y tamaño, y descárgala como imagen o como HTML.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preload" href="fuentes/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltorio ancho">
+    <a href="https://cienzdel.unizar.es/" target="_top"><img src="logo_consejo.svg" alt="Consejo de Estudiantes de Ciencias" width="123" height="46"></a>
+    <p>Consejo de Estudiantes<br>Facultad de Ciencias · Universidad de Zaragoza</p>
+  </div>
+</header>
+
+<main class="envoltorio ancho">
+
+<h1>Genera tu firma de correo</h1>
+<p class="entradilla">Rellena tus datos, elige los logos y el tamaño, y llévate la firma como imagen o como HTML para Gmail, mail.unizar.es, Thunderbird u Outlook. Todo ocurre en tu navegador: los datos no se envían a ningún sitio y solo se guardan en este equipo para la próxima vez.</p>
+
+<noscript><div class="aviso ambar"><p>El generador necesita JavaScript. Actívalo en tu navegador para usarlo.</p></div></noscript>
+<div class="aviso ambar" id="error-carga" hidden><p>No se han podido cargar los logos. Recarga la página; si sigue fallando, escríbenos a <a href="mailto:cienzdel@unizar.es">cienzdel@unizar.es</a>.</p></div>
+
+<div class="rejilla">
+
+<form id="formulario" class="formulario" autocomplete="on" novalidate>
+
+  <fieldset class="bloque">
+    <legend>1. Tus datos</legend>
+    <div class="fila dos">
+      <label class="campo-form">Nombre y apellidos
+        <input id="nombre" name="nombre" autocomplete="name" placeholder="Lucía Ejemplo Pérez">
+      </label>
+      <label class="campo-form">Pronombres <span class="nota">(opcional)</span>
+        <input id="pronombres" placeholder="ella, él, elle…" maxlength="20">
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="bloque">
+    <legend>2. Cargo</legend>
+    <p class="nota">Elige un cargo de la lista para escribirlo con el nombre completo del órgano, o escríbelo directamente abajo. Puedes añadir varios.</p>
+    <div class="fila">
+      <label class="campo-form">Plantilla
+        <select id="plantilla"></select>
+      </label>
+    </div>
+    <div id="bloque-genero" class="fila opciones-linea" hidden>
+      <span class="etiqueta">Forma</span>
+      <label><input type="radio" name="genero" value="f" checked> Femenino</label>
+      <label><input type="radio" name="genero" value="m"> Masculino</label>
+      <label><input type="radio" name="genero" value="n"> Neutra <span class="nota">(Presidencia, Secretaría…)</span></label>
+    </div>
+    <div id="plantilla-params" class="fila dos">
+      <label class="campo-form param" data-param="vocalia" hidden>Vocalía
+        <input id="param-vocalia" placeholder="Comunicación">
+      </label>
+      <label class="campo-form param" data-param="curso" hidden>Curso
+        <select id="param-curso"></select>
+      </label>
+      <label class="campo-form param" data-param="letra" hidden>Grupo <span class="nota">(opcional)</span>
+        <input id="param-letra" placeholder="A" maxlength="4">
+      </label>
+      <label class="campo-form param ancho-completo" data-param="titulacion" hidden>Titulación
+        <input id="param-titulacion" list="lista-titulaciones" placeholder="Grado en Matemáticas">
+      </label>
+      <label class="campo-form param ancho-completo" data-param="departamento" hidden>Departamento
+        <input id="param-departamento" placeholder="Física Teórica">
+      </label>
+      <label class="campo-form param ancho-completo" data-param="comision" hidden>Comisión
+        <input id="param-comision" placeholder="Comisión de Docencia">
+      </label>
+      <label class="campo-form param ancho-completo" data-param="asociacion" hidden>Asociación
+        <input id="param-asociacion" placeholder="la Asociación Nacional de Estudiantes de Matemáticas">
+      </label>
+      <datalist id="lista-titulaciones"></datalist>
+    </div>
+    <div class="anadir">
+      <p class="cargo-previo" aria-live="polite"><span id="cargo-previo"></span></p>
+      <button type="button" class="boton" id="anadir-cargo" disabled>Añadir al cargo</button>
+    </div>
+    <label class="campo-form">Cargo tal como saldrá <span class="nota">(una línea por cargo)</span>
+      <textarea id="cargo" rows="3" placeholder="Secretaria del Consejo de Estudiantes de la Facultad de Ciencias"></textarea>
+    </label>
+  </fieldset>
+
+  <fieldset class="bloque">
+    <legend>3. Dirección y contacto</legend>
+    <label class="campo-form">Dirección <span class="nota">(una línea por renglón)</span>
+      <textarea id="direccion" rows="2">Pedro Cerbuna, 12, 50009 Zaragoza</textarea>
+    </label>
+    <div class="fila dos">
+      <label class="campo-form">Correo <span class="nota">(opcional)</span>
+        <input id="correo" type="email" autocomplete="email" placeholder="123456@unizar.es">
+      </label>
+      <label class="campo-form">Teléfono <span class="nota">(opcional)</span>
+        <input id="telefono" type="tel" autocomplete="tel" placeholder="976 76 10 00">
+      </label>
+    </div>
+    <div class="fila dos">
+      <div class="campo-form">
+        <label class="casilla"><input type="checkbox" id="con-web" checked> Web</label>
+        <input id="web" value="cienzdel.unizar.es" aria-label="Dirección web">
+      </div>
+      <div class="campo-form">
+        <label class="casilla"><input type="checkbox" id="con-instagram" checked> Instagram</label>
+        <div class="con-prefijo"><span>@</span><input id="instagram" value="delecienciasuz" aria-label="Usuario de Instagram"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="bloque">
+    <legend>4. Logos</legend>
+    <div class="grupo-opciones">
+      <span class="etiqueta">Logo principal</span>
+      <label class="opcion"><input type="radio" name="principal" value="uz" checked> Universidad de Zaragoza</label>
+      <label class="opcion"><input type="radio" name="principal" value="facultad"> Facultad de Ciencias</label>
+      <label class="opcion"><input type="radio" name="principal" value="propio"> Uno propio
+        <span class="subir"><input type="file" id="archivo-principal" accept="image/png,image/jpeg,image/svg+xml,image/webp"> <span class="nota" id="nombre-principal"></span></span>
+      </label>
+      <label class="campo-form url-propia" id="campo-url-principal" hidden>URL pública del logo <span class="nota">(para la versión HTML)</span>
+        <input id="url-principal" type="url" placeholder="https://…/logo.png">
+      </label>
+    </div>
+    <div class="grupo-opciones">
+      <span class="etiqueta">Logo secundario</span>
+      <label class="opcion"><input type="radio" name="secundario" value="consejo" checked> Consejo de Estudiantes de Ciencias</label>
+      <label class="opcion"><input type="radio" name="secundario" value="ninguno"> Ninguno</label>
+      <label class="opcion"><input type="radio" name="secundario" value="propio"> Uno propio <span class="nota">(por ejemplo, el de tu Consejo si eres de otro centro)</span>
+        <span class="subir"><input type="file" id="archivo-secundario" accept="image/png,image/jpeg,image/svg+xml,image/webp"> <span class="nota" id="nombre-secundario"></span></span>
+      </label>
+      <label class="campo-form url-propia" id="campo-url-secundario" hidden>URL pública del logo <span class="nota">(para la versión HTML)</span>
+        <input id="url-secundario" type="url" placeholder="https://…/logo.png">
+      </label>
+    </div>
+    <div class="grupo-opciones">
+      <span class="etiqueta">Acompañan</span>
+      <label class="opcion"><input type="checkbox" id="con-iberus" checked> Campus Iberus</label>
+      <label class="opcion"><input type="checkbox" id="con-unita" checked> UNITA</label>
+      <label class="opcion"><input type="checkbox" id="con-hr"> HR Excellence in Research <span class="nota">(sello de la política de personal investigador: encaja en la firma de quien investiga)</span></label>
+      <label class="opcion"><input type="checkbox" id="con-unizar-es" checked> unizar.es</label>
+    </div>
+    <p class="nota"><a href="#por-que">Por qué estos logos</a></p>
+  </fieldset>
+
+  <fieldset class="bloque">
+    <legend>5. Diseño y tamaño</legend>
+    <div class="grupo-opciones composiciones">
+      <span class="etiqueta">Composición</span>
+      <label class="tarjeta-opcion"><input type="radio" name="composicion" value="horizontal" checked>
+        <span class="mini mini-horizontal" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Horizontal</strong><span class="nota">Logos a la izquierda, como la oficial</span></label>
+      <label class="tarjeta-opcion"><input type="radio" name="composicion" value="vertical">
+        <span class="mini mini-vertical" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Vertical</strong><span class="nota">Estrecha, se lee bien en el móvil</span></label>
+      <label class="tarjeta-opcion"><input type="radio" name="composicion" value="compacta">
+        <span class="mini mini-compacta" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Compacta</strong><span class="nota">Texto y una fila de logos pequeños</span></label>
+    </div>
+    <label class="campo-form">Ancho visible: <strong><span id="ancho-valor">600</span> px</strong>
+      <input type="range" id="ancho" min="280" max="900" step="10" value="600">
+    </label>
+    <p class="nota">Es el ancho con el que se verá en el correo. La mayoría de las firmas rondan los 450 a 600 px.</p>
+    <div class="grupo-opciones">
+      <span class="etiqueta">Resolución del PNG</span>
+      <div class="segmentado">
+        <label class="opcion-densidad"><input type="radio" name="densidad" value="1"> 1×</label>
+        <label class="opcion-densidad"><input type="radio" name="densidad" value="2" checked> 2×</label>
+        <label class="opcion-densidad"><input type="radio" name="densidad" value="3"> 3×</label>
+      </div>
+      <p class="nota">Solo cambia la imagen. A 2× o 3× se ve nítida en pantallas de alta resolución si el programa la encaja al ancho indicado; Thunderbird la mete a su tamaño real, así que para Thunderbird descárgala a 1× o usa el HTML.</p>
+    </div>
+    <label class="casilla"><input type="checkbox" id="con-linea" checked> Línea fina encima, como la firma oficial</label>
+    <label class="casilla"><input type="checkbox" id="con-aviso"> Aviso de confidencialidad al pie</label>
+    <textarea id="aviso" rows="3" hidden aria-label="Texto del aviso">Este mensaje y sus archivos adjuntos son confidenciales y van dirigidos solo a quien figura como destinatario. Si lo has recibido por error, avisa a quien lo envió y bórralo.</textarea>
+  </fieldset>
+</form>
+
+<section class="resultado" aria-labelledby="titulo-resultado">
+  <div class="pegajoso">
+    <h2 id="titulo-resultado">Tu firma</h2>
+    <p class="nota" id="nombre-vacio">Escribe tu nombre para empezar.</p>
+    <div role="tablist" class="pestanas" aria-label="Formato de la vista previa">
+      <button type="button" role="tab" id="tab-png" aria-controls="panel-png" aria-selected="true">Como imagen (PNG)</button>
+      <button type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false" tabindex="-1">Como HTML</button>
+    </div>
+    <div class="lienzo-marco">
+      <div role="tabpanel" id="panel-png" aria-labelledby="tab-png"><canvas id="lienzo" width="600" height="200" aria-label="Vista previa de la firma en imagen"></canvas></div>
+      <div role="tabpanel" id="panel-html" aria-labelledby="tab-html" hidden><div id="vista-html"></div>
+        <p class="nota">En el correo de quien la reciba, el texto saldrá en Lato si la tiene instalada y si no en Arial.</p></div>
+    </div>
+    <p class="nota" id="medidas"></p>
+    <div class="aviso ambar" id="aviso-html" hidden></div>
+
+    <div class="salidas">
+      <div class="salida">
+        <button type="button" class="boton principal" id="copiar-firma">Copiar firma</button>
+        <span class="nota">Para <a href="#tutorial" data-tutorial="gmail">Gmail</a> y <a href="#tutorial" data-tutorial="outlook">Outlook</a>: pégala en los ajustes de firma.</span>
+      </div>
+      <div class="salida">
+        <button type="button" class="boton" id="copiar-codigo">Copiar código HTML</button>
+        <span class="nota">Para <a href="#tutorial" data-tutorial="roundcube">mail.unizar.es</a> y <a href="#tutorial" data-tutorial="thunderbird">Thunderbird</a>.</span>
+      </div>
+      <div class="salida">
+        <button type="button" class="boton" id="descargar-html">Descargar .html</button>
+        <span class="nota">Para <a href="#tutorial" data-tutorial="thunderbird">Thunderbird</a>, como archivo de firma.</span>
+      </div>
+      <div class="salida">
+        <button type="button" class="boton" id="descargar-png">Descargar PNG</button>
+        <span class="nota">Una sola imagen. Quien tenga las imágenes bloqueadas no verá nada.</span>
+      </div>
+      <div class="salida">
+        <button type="button" class="boton" id="copiar-texto">Copiar solo texto</button>
+        <span class="nota">Para la <a href="#tutorial" data-tutorial="movil">firma del móvil</a>.</span>
+      </div>
+    </div>
+    <p class="nota"><button type="button" class="enlace" id="borrar-datos">Borrar mis datos de este navegador</button></p>
+  </div>
+</section>
+
+</div>
+
+<section class="bloque" id="tutorial" aria-labelledby="titulo-tutorial">
+  <h2 id="titulo-tutorial">Cómo ponerla en tu correo</h2>
+  <p>La versión HTML es la más recomendable: el texto se puede seleccionar, los enlaces funcionan y se lee aunque el correo de quien la recibe bloquee las imágenes. Los logos se cargan desde esta web, así que la firma pesa muy poco.</p>
+  <div role="tablist" class="pestanas" aria-label="Programa de correo">
+    <button type="button" role="tab" id="tab-gmail" aria-controls="tut-gmail" aria-selected="true">Gmail</button>
+    <button type="button" role="tab" id="tab-roundcube" aria-controls="tut-roundcube" aria-selected="false" tabindex="-1">mail.unizar.es</button>
+    <button type="button" role="tab" id="tab-thunderbird" aria-controls="tut-thunderbird" aria-selected="false" tabindex="-1">Thunderbird</button>
+    <button type="button" role="tab" id="tab-outlook" aria-controls="tut-outlook" aria-selected="false" tabindex="-1">Outlook</button>
+    <button type="button" role="tab" id="tab-movil" aria-controls="tut-movil" aria-selected="false" tabindex="-1">Móvil</button>
+  </div>
+
+  <div role="tabpanel" id="tut-gmail" aria-labelledby="tab-gmail">
+    <p>Si tu correo NIP@unizar.es llega a Gmail, la firma se configura en Gmail desde el ordenador.</p>
+    <ol class="pasos">
+      <li>Pulsa <strong>«Copiar firma»</strong> en esta página.</li>
+      <li>En Gmail, abre la rueda dentada de arriba a la derecha y entra en <strong>«Ver todos los ajustes»</strong>. Comprueba que estás en la cuenta de la Universidad.</li>
+      <li>En la pestaña «General», baja hasta «Firma», pulsa <strong>«Crear nueva»</strong>, ponle un nombre y pega la firma en el cuadro (Ctrl+V, o Cmd+V en Mac).</li>
+      <li>Justo debajo, en «Valores predeterminados de firma», elígela para los correos nuevos y para las respuestas.</li>
+      <li>Baja del todo y pulsa <strong>«Guardar cambios»</strong>.</li>
+    </ol>
+    <p class="nota">Gmail admite firmas de hasta 10.000 caracteres. Si te avisa de que es demasiado larga, quita algún logo o el aviso de confidencialidad.</p>
+  </div>
+
+  <div role="tabpanel" id="tut-roundcube" aria-labelledby="tab-roundcube" hidden>
+    <ol class="pasos">
+      <li>Pulsa <strong>«Copiar código HTML»</strong>.</li>
+      <li>En <a href="https://mail.unizar.es" target="_blank" rel="noopener">mail.unizar.es</a>, entra en <strong>«Configuración» › «Identidades»</strong> y elige tu dirección.</li>
+      <li>En el campo «Firma», cambia el editor a modo HTML, abre el código fuente (el botón con el símbolo <code>&lt;&gt;</code>) y pega el código. Acepta y pulsa <strong>«Guardar»</strong>.</li>
+      <li>En <strong>«Configuración» › «Preferencias» › «Composición de mensajes»</strong>, pon «Redactar mensajes HTML» en «siempre». Si no, la firma saldrá como texto sin formato.</li>
+    </ol>
+  </div>
+
+  <div role="tabpanel" id="tut-thunderbird" aria-labelledby="tab-thunderbird" hidden>
+    <ol class="pasos">
+      <li>Pulsa <strong>«Copiar código HTML»</strong>.</li>
+      <li>En Thunderbird, abre la <strong>configuración de cuentas</strong> (menú ≡ › «Configuración de cuentas») y elige tu cuenta.</li>
+      <li>En «Texto de la firma», marca <strong>«Usar HTML»</strong> y pega el código en el cuadro.</li>
+    </ol>
+    <p>También puedes pulsar <strong>«Descargar .html»</strong> y, en esa misma pantalla, marcar «Adjuntar la firma desde un archivo» y elegir el archivo descargado.</p>
+    <div class="aviso"><p>Si usas el PNG como archivo de firma, descárgalo a 1×. Thunderbird inserta la imagen a su tamaño real, de modo que una de 2× sale el doble de grande.</p></div>
+  </div>
+
+  <div role="tabpanel" id="tut-outlook" aria-labelledby="tab-outlook" hidden>
+    <ol class="pasos">
+      <li>Pulsa <strong>«Copiar firma»</strong>.</li>
+      <li>En Outlook en la web o en el Outlook nuevo, abre <strong>«Configuración» › «Cuentas» › «Firmas»</strong>. En el Outlook clásico, <strong>«Archivo» › «Opciones» › «Correo» › «Firmas»</strong>.</li>
+      <li>Crea una firma nueva, pégala en el cuadro y elígela como predeterminada para mensajes nuevos y respuestas.</li>
+      <li>Guarda los cambios.</li>
+    </ol>
+  </div>
+
+  <div role="tabpanel" id="tut-movil" aria-labelledby="tab-movil" hidden>
+    <p>La app de Gmail usa la firma que configuraste en el ordenador, salvo que tengas activada la <strong>«Firma para móviles»</strong>. Esa firma solo admite texto: desactívala para que salga la completa, o pega en ella lo que copia <strong>«Copiar solo texto»</strong> (Ajustes › tu cuenta › Firma para móviles).</p>
+    <p>En Mail de iPhone, la firma está en Ajustes › Apps › Mail › Firma. Pega ahí el texto.</p>
+  </div>
+</section>
+
+<section class="bloque" id="por-que" aria-labelledby="titulo-por-que">
+  <h2 id="titulo-por-que">Por qué estos logos</h2>
+  <p>El <a href="https://gic.unizar.es/sites/gic/files/identidadCorporativa/manual-completo-1474.pdf" target="_blank" rel="noopener">Manual de identidad corporativa</a> de la Universidad pone como ejemplo de firma de correo el logotipo de la Universidad, los datos de la persona y «unizar.es» debajo. El logotipo de la Universidad tiene que estar siempre, y «unizar.es» no puede ir sin él. Un centro con logotipo propio, como la Facultad de Ciencias, puede usarlo en su lugar porque ya lleva la leyenda «Universidad Zaragoza».</p>
+  <p>Campus Iberus y UNITA no aparecen en el manual. Los añade el <a href="https://gic.unizar.es/genera-tu-firma" target="_blank" rel="noopener">generador de firmas del personal</a>, y aquí salen marcados para que las firmas de estudiantes y de personal se parezcan. El sello HR Excellence in Research también lo pone ese generador, pero distingue la política de la Universidad con su personal investigador, así que aquí está desmarcado. Si lo marcas, se usa solo el símbolo cuando mide menos de 38 mm de ancho, como pide su guía de uso.</p>
+  <p>Los logos salen de los archivos vectoriales oficiales: los de la Universidad, de la Facultad y «unizar.es», del <a href="https://gic.unizar.es/recursos-identidad-corporativa" target="_blank" rel="noopener">Gabinete de Imagen y Comunicación</a>; Campus Iberus, de unizar.es; UNITA, de su manual gráfico; y HR, redibujado a partir de su guía de marca. La letra es Lato, la misma que usa el generador del personal. El manual pide Myriad Pro, pero no se puede publicar en una web sin licencia.</p>
+</section>
+
+<footer class="pie">
+  <p>Generador del Consejo de Estudiantes de la Facultad de Ciencias. No es una herramienta oficial de la Universidad: el personal tiene la suya en <a href="https://gic.unizar.es/genera-tu-firma" target="_blank" rel="noopener">gic.unizar.es/genera-tu-firma</a>.</p>
+  <p>¿Algo no funciona o falta tu cargo? Escríbenos a <a href="mailto:cienzdel@unizar.es">cienzdel@unizar.es</a>. Código en <a href="https://github.com/cienzdel/firma" target="_blank" rel="noopener">github.com/cienzdel/firma</a>.</p>
+</footer>
+
+</main>
+
+<div class="tostada" id="tostada" role="status" aria-live="polite"></div>
+<script src="firma.js"></script>
+</body>
+</html>
