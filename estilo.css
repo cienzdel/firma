@@ -138,6 +138,9 @@ input[type=radio], input[type=checkbox] { accent-color: var(--azul); width: 1.05
 #lienzo { display: block; max-width: none; background: #fff; box-shadow: 0 1px 4px rgba(29, 34, 48, .12); }
 #vista-html { background: #fff; display: inline-block; box-shadow: 0 1px 4px rgba(29, 34, 48, .12); }
 #vista-html table { max-width: none !important; }
+/* La vista previa imita a un cliente de correo: sin border-box ni max-width en las imágenes. */
+#vista-html, #vista-html * { box-sizing: content-box; }
+#vista-html img { max-width: none; }
 
 .salidas { display: grid; gap: 10px; margin: 14px 0 6px; }
 .salida { display: grid; grid-template-columns: 12.5em 1fr; gap: 10px; align-items: center; }

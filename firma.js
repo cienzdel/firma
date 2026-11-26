@@ -416,7 +416,7 @@ function htmlLogo(l, opts, avisos, estiloExtra = "") {
     src = im.urlPublica;
     if (!src) { avisos.push(im.alt); return ""; }
   } else src = opts.local ? im.local : im.url;
-  return `<img src="${esc(src)}" width="${ri(l.w)}" height="${ri(l.h)}" alt="${esc(im.alt)}" style="display:block;border:0;width:${ri(l.w)}px;height:${ri(l.h)}px${estiloExtra}">`;
+  return `<img src="${esc(src)}" width="${ri(l.w)}" height="${ri(l.h)}" alt="${esc(im.alt)}" style="display:block;border:0;width:${ri(l.w)}px;height:auto${estiloExtra}">`;
 }
 
 function htmlFila(logos, hueco, opts, avisos) {
