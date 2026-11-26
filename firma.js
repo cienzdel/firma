@@ -98,6 +98,7 @@ const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const r1 = (v) => Math.round(v * 10) / 10;
 const ri = (v) => Math.round(v);
+const correos = (st) => (st.correo || "").split(/[,;\s]+/).filter(Boolean);
 const lineas = (txt) => (txt || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
 function cargarImagen(src) {
@@ -242,7 +243,7 @@ function parrafos(st) {
   if (dir.length) p.push({ tipo: "texto", lineas: dir, antes: 7 });
   const contacto = [];
   if (st.telefono) contacto.push({ texto: "Tel. " + st.telefono });
-  if (st.correo) contacto.push({ texto: st.correo, href: "mailto:" + st.correo });
+  for (const c of correos(st)) contacto.push({ texto: c, href: "mailto:" + c });
   if (st.web) contacto.push({ texto: st.web.replace(/^https?:\/\//, "").replace(/\/$/, ""), href: /^https?:/.test(st.web) ? st.web : "https://" + st.web });
   if (st.instagram) contacto.push({ texto: "Instagram @" + st.instagram, href: "https://www.instagram.com/" + st.instagram + "/" });
   if (contacto.length) p.push({ tipo: "contacto", items: contacto, antes: dir.length ? 2 : 7 });
@@ -494,7 +495,7 @@ function generarTexto(st) {
   if (st.nombre) out.push(st.nombre + (st.pronombres ? ` (${st.pronombres})` : ""));
   out.push(...lineas(st.cargo), ...lineas(st.direccion));
   if (st.telefono) out.push("Tel. " + st.telefono);
-  if (st.correo) out.push(st.correo);
+  out.push(...correos(st));
   if (st.web) out.push(st.web.replace(/^https?:\/\//, "").replace(/\/$/, ""));
   if (st.instagram) out.push("Instagram @" + st.instagram);
   if (st.aviso) out.push("", ...lineas(st.aviso));
