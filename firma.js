@@ -16,7 +16,7 @@ const VERSION_LOGOS = "v2";
 // margen (en fracción del alto del logo). Igual que MARGEN en herramientas/rasterizar.py.
 const MARGEN_PLACA = 0.14;
 const CLAVE_GUARDADO = "firma-cienzdel-v1";
-const AZUL = "#223d71";
+const AZUL = "#122562";
 const GRIS = "#5b6274";
 const FUENTE_HTML = "Lato,Arial,Helvetica,sans-serif";
 const HR_MIN_PX = 144; // 38 mm a 96 ppp: por debajo, la guía de HR pide quitar la leyenda

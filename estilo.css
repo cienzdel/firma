@@ -6,7 +6,7 @@
 @font-face { font-family: "Lato"; font-style: normal; font-weight: 900; font-display: swap; src: url(fuentes/lato-900.woff2) format("woff2"); }
 
 :root {
-  --azul: #223d71;
+  --azul: #122562;
   --azul-claro: #e9edf7;
   --rojo: #ee2722;
   --texto: #1d2230;
