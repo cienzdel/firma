@@ -47,7 +47,7 @@ Cada firma pegada en Gmail o en Thunderbird apunta para siempre a `logos/png/<no
 | `iberus.svg` | `www.unizar.es/sites/www/files/archivos/home/logos-sup/CampusIberus.svg` |
 | `unita.svg` | Trazados vectoriales de la pág. 2 del *UNITA Graphic Standards Manual* (publicado por la Université Savoie Mont Blanc) |
 | `hr.svg`, `hr_simbolo.svg` | Redibujados a partir de la pág. 5 de las *Brand Guidelines* de HRS4R (Academia Eslovaca de Ciencias). El PDF trae el degradado como imagen y aquí es un `linearGradient` |
-| `consejo.svg` | `Cienzdel/Logo/fuente/logo_consejo.svg` (logo «G», noviembre de 2026) |
+| `consejo.svg` | `Cienzdel/06_Identidad/Logo/fuente/logo_consejo.svg` (logo «G», noviembre de 2026) |
 
 ## Qué dice el manual de identidad
 
